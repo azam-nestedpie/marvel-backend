@@ -1,0 +1,279 @@
+@import 'tailwindcss';
+
+@source '../js/admin/**/*.{vue,js}';
+@source '../views/admin.blade.php';
+
+/* Class-based dark mode: <html class="dark"> is toggled by the admin app. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Marvel brand: electric violet, with fuchsia and cyan accents. */
+    --color-brand-50: #f3f0ff;
+    --color-brand-100: #e9e3ff;
+    --color-brand-200: #d4caff;
+    --color-brand-300: #b6a4ff;
+    --color-brand-400: #9178ff;
+    --color-brand-500: #6d4aff;
+    --color-brand-600: #5a32f5;
+    --color-brand-700: #4a24d6;
+    --color-brand-800: #3d1fad;
+    --color-brand-900: #2f1a83;
+
+    /* Ink: the deep navy used for the sidebar and dark surfaces. */
+    --color-ink-50: #f6f6fb;
+    --color-ink-100: #ececf5;
+    --color-ink-200: #d6d6e7;
+    --color-ink-300: #b3b3cf;
+    --color-ink-400: #8585a8;
+    --color-ink-500: #61618a;
+    --color-ink-600: #45456d;
+    --color-ink-700: #2c2c4f;
+    --color-ink-800: #1c1c38;
+    --color-ink-850: #17172f;
+    --color-ink-900: #11112a;
+    --color-ink-950: #0a0a1c;
+
+    --color-chart: #6d4aff;
+    --color-chart-dark: #9178ff;
+
+    --shadow-soft: 0 1px 2px rgb(17 17 42 / 0.04), 0 4px 16px -4px rgb(17 17 42 / 0.08);
+    --shadow-lift: 0 2px 4px rgb(17 17 42 / 0.04), 0 16px 40px -12px rgb(17 17 42 / 0.18);
+    --shadow-glow: 0 0 0 1px rgb(109 74 255 / 0.25), 0 8px 30px -6px rgb(109 74 255 / 0.45);
+
+    --animate-fade-up: fade-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    --animate-shimmer: shimmer 1.6s linear infinite;
+    --animate-float: float 7s ease-in-out infinite;
+    --animate-aurora: aurora 18s ease-in-out infinite alternate;
+
+    @keyframes fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes shimmer {
+        from {
+            background-position: -400px 0;
+        }
+        to {
+            background-position: 400px 0;
+        }
+    }
+
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    @keyframes aurora {
+        0% {
+            transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+        }
+        100% {
+            transform: translate3d(4%, -6%, 0) rotate(12deg) scale(1.15);
+        }
+    }
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        @apply bg-ink-50 text-ink-900 dark:bg-ink-950 dark:text-ink-100;
+    }
+
+    ::selection {
+        @apply bg-brand-500/25;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brand-500;
+    }
+}
+
+@layer components {
+    /* Surfaces */
+    .card {
+        @apply rounded-2xl border border-ink-200/70 bg-white shadow-soft dark:border-white/[0.07] dark:bg-ink-900;
+    }
+
+    .glass {
+        @apply border border-white/15 bg-white/10 backdrop-blur-xl;
+    }
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex h-10 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold whitespace-nowrap transition duration-150 select-none disabled:pointer-events-none disabled:opacity-50;
+    }
+
+    .btn-sm {
+        @apply h-8 rounded-lg px-3 text-[13px];
+    }
+
+    .btn-primary {
+        @apply bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-[0_1px_0_rgb(255_255_255/0.25)_inset,0_6px_16px_-6px_rgb(109_74_255/0.7)] hover:from-brand-400 hover:to-brand-600 active:translate-y-px;
+    }
+
+    .btn-secondary {
+        @apply border border-ink-200 bg-white text-ink-800 shadow-soft hover:border-ink-300 hover:bg-ink-50 dark:border-white/10 dark:bg-white/5 dark:text-ink-100 dark:hover:bg-white/10;
+    }
+
+    .btn-ghost {
+        @apply text-ink-600 hover:bg-ink-100 hover:text-ink-900 dark:text-ink-300 dark:hover:bg-white/5 dark:hover:text-white;
+    }
+
+    .btn-danger {
+        @apply bg-rose-600 text-white shadow-[0_6px_16px_-6px_rgb(225_29_72/0.6)] hover:bg-rose-500 active:translate-y-px;
+    }
+
+    .btn-icon {
+        @apply inline-flex size-9 items-center justify-center rounded-xl text-ink-500 transition hover:bg-ink-100 hover:text-ink-900 dark:text-ink-400 dark:hover:bg-white/5 dark:hover:text-white;
+    }
+
+    /* Form controls */
+    .field-label {
+        @apply mb-1.5 flex items-center justify-between text-[13px] font-semibold text-ink-700 dark:text-ink-200;
+    }
+
+    .input {
+        @apply block w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-[0_1px_2px_rgb(17_17_42/0.04)] transition placeholder:text-ink-400 hover:border-ink-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none disabled:cursor-not-allowed disabled:bg-ink-50 dark:border-white/10 dark:bg-ink-950/60 dark:text-white dark:placeholder:text-ink-500 dark:hover:border-white/20 dark:focus:border-brand-400 dark:focus:ring-brand-400/20;
+    }
+
+    .input-error {
+        @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/15 dark:border-rose-500/60;
+    }
+
+    select.input {
+        @apply appearance-none bg-[length:16px] bg-[right_0.75rem_center] bg-no-repeat pr-10;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238585a8' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    .skeleton {
+        @apply rounded-md bg-[linear-gradient(90deg,var(--color-ink-100)_0px,var(--color-ink-50)_80px,var(--color-ink-100)_160px)] bg-[length:800px_100%] animate-shimmer dark:bg-[linear-gradient(90deg,rgb(255_255_255/0.04)_0px,rgb(255_255_255/0.09)_80px,rgb(255_255_255/0.04)_160px)];
+    }
+
+    .gradient-text {
+        @apply bg-gradient-to-r from-brand-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-transparent;
+    }
+
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(133 133 168 / 0.35) transparent;
+    }
+
+    /* Rich text content (editor and previews) */
+    .prose-admin {
+        @apply text-[15px] leading-7 text-ink-800 dark:text-ink-200;
+    }
+    .prose-admin h2 {
+        @apply mt-6 mb-2 text-xl font-bold text-ink-900 dark:text-white;
+    }
+    .prose-admin h3 {
+        @apply mt-5 mb-2 text-lg font-semibold text-ink-900 dark:text-white;
+    }
+    .prose-admin p {
+        @apply my-3;
+    }
+    .prose-admin ul {
+        @apply my-3 list-disc pl-6;
+    }
+    .prose-admin ol {
+        @apply my-3 list-decimal pl-6;
+    }
+    .prose-admin a {
+        @apply font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300;
+    }
+    .prose-admin blockquote {
+        @apply my-4 border-l-4 border-brand-400 pl-4 text-ink-600 italic dark:text-ink-300;
+    }
+}
+
+/* Route and list transitions */
+.page-enter-active,
+.page-leave-active {
+    transition:
+        opacity 0.18s ease,
+        transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.page-enter-from {
+    opacity: 0;
+    transform: translateY(6px);
+}
+.page-leave-to {
+    opacity: 0;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+
+.pop-enter-active {
+    transition:
+        opacity 0.2s ease,
+        transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.pop-leave-active {
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease;
+}
+.pop-enter-from,
+.pop-leave-to {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+}
+
+.slide-enter-active,
+.slide-leave-active {
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.slide-enter-from,
+.slide-leave-to {
+    transform: translateX(100%);
+}
+
+.toast-enter-active {
+    transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.toast-leave-active {
+    transition: all 0.2s ease;
+}
+.toast-enter-from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+}
+.toast-leave-to {
+    opacity: 0;
+    transform: translateX(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
